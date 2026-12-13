@@ -37,7 +37,7 @@ build/
 
 
 # Personal information
-portfolio-backend/my_profile.json
+# portfolio-backend/my_profile.json
 portfolio-backend/resumes/
 portfolio-backend/RAG_docs
 

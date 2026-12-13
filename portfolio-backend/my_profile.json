@@ -1,0 +1,81 @@
+{
+  "name": "TAMANNA",
+  "email": "tamanna.mca21.du@gmail.com",
+  "location": null,
+  "linkedin": "LinkedIn",
+  "github": "GitHub",
+  "professional_summary": "Full Stack Engineer with 2+ years of experience building AI-native products using Angular, Node.js, Neo4j and OpenAI APIs. I enjoy working on problems where technology, product thinking, and user experience come together. I like understanding what users need, figuring out how a feature should work, and turning ideas into practical, intuitive solutions. I take ownership of what I build and continuously look for ways to make the product better, not just get the feature working.",
+  "work_experiences": [
+    {
+      "company": "Culturro Inc.",
+      "designation": "Software Engineer (Promoted from Full Stack Technical Intern)",
+      "duration": null,
+      "responsibilities": [
+        "Contributed to Risely (AI leadership coaching platform) serving 5,000+ users across 40+ organizations, by building core product experiences that support personalized coaching, skill development, and sustained user engagement.",
+        "Owned key product modules across Risely, including Voice Mode, Feedback Coaching, Skill Assessment, Coaching Plans & Job Role Architecture, shaping their design and taking them from requirements to production.",
+        "Owned features end-to-end, from understanding product requirements and exploring possible solutions to implementation, production rollout, and iteration based on user and product needs."
+      ],
+      "skills_used": []
+    }
+  ],
+  "skills": [
+    "JavaScript",
+    "TypeScript",
+    "OpenAI Responses API",
+    "OpenAI Completions API",
+    "OpenAI Assistants API",
+    "Prompt Engineering",
+    "Speech-to-Text",
+    "Google Text-to-Speech API",
+    "Angular",
+    "React.js",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Bootstrap",
+    "Node.js",
+    "Express.js",
+    "Neo4j",
+    "Cypher",
+    "SQL",
+    "Slack",
+    "Chargebee",
+    "WebSockets",
+    "JWT",
+    "SSO (SAML/OIDC)",
+    "Okta",
+    "Git",
+    "GitHub",
+    "Postman",
+    "Chart.js",
+    "Recharts",
+    "D3.js"
+  ],
+  "projects": [
+    {
+      "name": "CARGENIE – AI Car Recommendation Platform",
+      "description": "Built an AI-first car recommendation platform based on lifestyle, budget, and driving preferences. Developed a weighted recommendation engine using safety, reliability, mileage, ownership cost, comfort, and performance to generate explainable recommendations.",
+      "tech_stack": []
+    },
+    {
+      "name": "THE BIBLIOPHILE’S CORNER",
+      "description": "Built a full-stack bookstore platform with JWT authentication, REST APIs, and CRUD workflows, using Neo4j to model relationships between books, authors, and categories.",
+      "tech_stack": []
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications",
+      "institution": "Department of Computer Science, University of Delhi",
+      "duration": "2021 – 2024",
+      "graduation_year": null
+    },
+    {
+      "degree": "B.Sc. Hons. Mathematics",
+      "institution": "Shyama Prasad Mukherji College for Women, University of Delhi",
+      "duration": "2017 – 2020",
+      "graduation_year": null
+    }
+  ],
+  "achievements": []
+}
