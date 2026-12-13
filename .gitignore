@@ -1,0 +1,49 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node dependencies
+node_modules/
+
+# Frontend build output
+dist/
+build/
+.next/
+.vercel/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+
+# Personal information
+portfolio-backend/my_profile.json
+portfolio-backend/resumes/
+portfolio-backend/RAG_docs
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+portfolio-backend/test.py
