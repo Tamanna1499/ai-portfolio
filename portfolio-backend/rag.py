@@ -1,6 +1,5 @@
 import os
 from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
 from threading import Lock
 
 from database import SessionLocal
@@ -27,6 +26,7 @@ def get_embedding_model():
     if model is None:
         with model_lock:
             if model is None:
+                from sentence_transformers import SentenceTransformer
                 print("Loading embedding model...")
                 model = SentenceTransformer(EMBEDDING_MODEL_NAME)
 
