@@ -116,21 +116,21 @@ def chat(
 
     retrieval_query = f"{updated_context}. {request.question}"
 
-    print("\n--- RETRIEVAL QUERY ---")
-    print(retrieval_query)
+    # print("\n--- RETRIEVAL QUERY ---")
+    # print(retrieval_query)
 
     query_embedding = generate_query_embedding(retrieval_query)
 
     retrieved_chunks = retrieve_relevant_chunks(query_embedding)
 
-    print("\n--- RETRIEVED CHUNKS ---")
+    # print("\n--- RETRIEVED CHUNKS ---")
 
-    for chunk, distance in retrieved_chunks:
-        print(f"\nSource: {chunk.source}")
-        print(f"Chunk index: {chunk.chunk_index}")
-        print(f"Cosine distance: {distance:.4f}")
-        print(f"Content:\n{chunk.content}")
-        print("-" * 60)
+    # for chunk, distance in retrieved_chunks:
+    #     print(f"\nSource: {chunk.source}")
+    #     print(f"Chunk index: {chunk.chunk_index}")
+    #     print(f"Cosine distance: {distance:.4f}")
+    #     print(f"Content:\n{chunk.content}")
+    #     print("-" * 60)
 
     context = "\n\n".join(
         chunk.content for chunk, distance in retrieved_chunks

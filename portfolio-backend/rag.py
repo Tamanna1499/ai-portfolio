@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
+from threading import Lock
 
 from database import SessionLocal
 from models import KnowledgeChunk
@@ -13,13 +14,29 @@ EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
 if not EMBEDDING_MODEL_NAME:
     raise ValueError("EMBEDDING_MODEL_NAME is not configured")
 
-print("embedding model: ", EMBEDDING_MODEL_NAME)
+model = None
+model_lock = Lock()
 
-model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+# print("embedding model: ", EMBEDDING_MODEL_NAME)
+
+# model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+
+def get_embedding_model():
+    global model
+
+    if model is None:
+        with model_lock:
+            if model is None:
+                print("Loading embedding model...")
+                model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+
+    return model
 
 def generate_query_embedding(question):
 
-    embedding = model.encode(
+    embedding_model = get_embedding_model()
+
+    embedding = embedding_model.encode(
         question,
         convert_to_numpy=True
     )
