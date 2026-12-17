@@ -20,7 +20,10 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # add your deployed frontend URL later
+    allow_origins=[
+        "http://localhost:5173",
+        "https://ai-portfolio-frontend-kohl.vercel.app"
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
