@@ -1,6 +1,6 @@
 import os
+import httpx
 from dotenv import load_dotenv
-from threading import Lock
 
 from database import SessionLocal
 from models import KnowledgeChunk
@@ -8,40 +8,58 @@ from models import KnowledgeChunk
 
 load_dotenv()
 
-EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME")
+VOYAGE_API_KEY = os.getenv("VOYAGE_API_KEY")
+VOYAGE_EMBEDDING_MODEL = os.getenv("VOYAGE_EMBEDDING_MODEL", "voyage-4-lite")
+EMBEDDING_DIMENSIONS = 256
 
-if not EMBEDDING_MODEL_NAME:
-    raise ValueError("EMBEDDING_MODEL_NAME is not configured")
+if not VOYAGE_EMBEDDING_MODEL:
+    raise ValueError("VOYAGE_EMBEDDING_MODEL is not configured")
 
-model = None
-model_lock = Lock()
+print("embedding model: ", VOYAGE_EMBEDDING_MODEL)
 
-# print("embedding model: ", EMBEDDING_MODEL_NAME)
+# def get_embedding_model():
+#     global model
 
-# model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+#     if model is None:
+#         with model_lock:
+#             if model is None:
+#                 from sentence_transformers import SentenceTransformer
+#                 print("Loading embedding model...")
+#                 model = SentenceTransformer(EMBEDDING_MODEL_NAME)
 
-def get_embedding_model():
-    global model
-
-    if model is None:
-        with model_lock:
-            if model is None:
-                from sentence_transformers import SentenceTransformer
-                print("Loading embedding model...")
-                model = SentenceTransformer(EMBEDDING_MODEL_NAME)
-
-    return model
+#     return model
 
 def generate_query_embedding(question):
 
-    embedding_model = get_embedding_model()
+    if not VOYAGE_API_KEY:
+        raise ValueError("VOYAGE_API_KEY is not configured")
 
-    embedding = embedding_model.encode(
-        question,
-        convert_to_numpy=True
+    response = httpx.post(
+        "https://api.voyageai.com/v1/embeddings",
+        headers = {
+            "Authorization": f"Bearer {VOYAGE_API_KEY}",
+            "Content-Type": "application/json",
+        },
+        json = {
+            "input": [question],
+            "model": VOYAGE_EMBEDDING_MODEL,
+            "input_type": "query",
+            "output_dimension": EMBEDDING_DIMENSIONS,
+        },
+        timeout=30,
     )
 
-    return embedding.tolist()
+    response.raise_for_status()
+
+    result = response.json()
+    embedding = result["data"][0]["embedding"]
+
+    if len(embedding) != EMBEDDING_DIMENSIONS:
+        raise ValueError(
+            f"Expected {EMBEDDING_DIMENSIONS} dimensions,"
+            f"recieved {len(embedding)}"
+        )
+    return embedding
 
 
 def retrieve_relevant_chunks(query_embedding, top_k=3):

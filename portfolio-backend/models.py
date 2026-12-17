@@ -100,7 +100,7 @@ class KnowledgeChunk(Base):
     )
 
     embedding: Mapped[list[float]] = mapped_column(
-        Vector(384),
+        Vector(256),
         nullable=False
     )
 

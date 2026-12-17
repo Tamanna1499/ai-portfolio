@@ -1,16 +1,26 @@
+import os
+import time
+import httpx
+from dotenv import load_dotenv
 import sys
+
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from sentence_transformers import SentenceTransformer
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from database import SessionLocal
 from models import KnowledgeChunk
 
+load_dotenv()
+
+VOYAGE_API_KEY = os.getenv("VOYAGE_API_KEY")
+VOYAGE_EMBEDDING_MODEL = os.getenv("VOYAGE_EMBEDDING_MODEL")
+EMBEDDING_DIMENSIONS = 256
+
 KNOWLEDGE_BASE_DIR = Path("RAG_docs")
-EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
+# EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
 splitter = RecursiveCharacterTextSplitter(
     chunk_size = 2000,
@@ -55,19 +65,59 @@ def chunk_documents(documents):
     return chunks
 
 def generate_embeddings(chunks):
-    model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+    if not VOYAGE_API_KEY:
+        raise ValueError("VOYAGE_API_KEY is not configured")
 
     texts = [chunk["content"] for chunk in chunks]
 
-    embeddings = model.encode(
-        texts,
-        batch_size=32,
-        show_progress_bar=True,
-        convert_to_numpy=True
-    )
+    batch_size = 8
 
-    for chunk, embedding in zip(chunks, embeddings):
-        chunk["embedding"] = embedding.tolist()
+    with httpx.Client(timeout=60) as client:
+        for start in range(0, len(texts), batch_size):
+            batch = texts[start:start + batch_size]
+
+            response = client.post(
+                "https://api.voyageai.com/v1/embeddings",
+                headers = {
+                    "Authorization": f"Bearer {VOYAGE_API_KEY}",
+                    "Content-Type": "application/json",
+                },
+                json = {
+                    "input": batch,
+                    "model": VOYAGE_EMBEDDING_MODEL,
+                    "input_type": "document",
+                    "output_dimension": EMBEDDING_DIMENSIONS,
+                },
+            )
+
+            response.raise_for_status()
+
+            result = response.json()
+
+            if len(result["data"]) != len(batch):
+                raise ValueError("Mismatch between input chunks and returned embeddings")
+
+            embeddings = sorted(
+                result["data"],
+                key = lambda item: item["index"]
+            )
+
+            for chunk, item in zip(chunks[start:start + batch_size], embeddings):
+                embedding = item["embedding"]
+
+                if len(embedding) != EMBEDDING_DIMENSIONS:
+                    raise ValueError("Unexpected embedding dimensions")
+
+                chunk["embedding"] = embedding
+
+            print(
+                f"Generated embeddings: "
+                f"{min(start + batch_size, len(texts))}/{len(texts)}"
+            )
+
+            # Stay within the initial trial rate limit
+            if start + batch_size < len(texts):
+                time.sleep(21)
 
     return chunks
 
