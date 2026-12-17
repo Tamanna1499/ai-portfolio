@@ -32,11 +32,11 @@ export function ChatInput({ onSend, disabled }: Props) {
     }
   };
 
-  console.log({
-  value,
-  disabled,
-  canSend
-});
+//   console.log({
+//   value,
+//   disabled,
+//   canSend
+// });
 
   return (
     <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2">

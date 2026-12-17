@@ -198,12 +198,12 @@ export default function App() {
 
   const sorted = [...conversations].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
 
-  console.log({
-  isLoading,
-  isInitializing,
-  conversationId,
-  disabled: isLoading || isInitializing || !conversationId
-});
+//   console.log({
+//   isLoading,
+//   isInitializing,
+//   conversationId,
+//   disabled: isLoading || isInitializing || !conversationId
+// });
 
   return (
     <div className="ambient relative flex h-dvh">

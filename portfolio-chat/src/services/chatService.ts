@@ -1,7 +1,7 @@
 import type { Message, MatchResult, Conversation } from "../types";
 
 const API_URL = import.meta.env.VITE_API_URL as string | undefined;
-console.log("API_URL:", API_URL);
+// console.log("API_URL:", API_URL);
 
 let conversationPromise: Promise<any> | null = null;
 

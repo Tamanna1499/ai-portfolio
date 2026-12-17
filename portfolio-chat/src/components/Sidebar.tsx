@@ -25,7 +25,7 @@ export function Sidebar({ conversations, activeId, open, collapsed, onSelect, on
       <aside
         className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/10 bg-[#0d0f15]/90 backdrop-blur-2xl transition-all duration-300 md:relative md:z-10 md:w-64 md:bg-white/[0.03] ${
           open ? "translate-x-0" : "-translate-x-full"
-        }${
+        } ${
           collapsed ? "md:-translate-x-full md:-ml-64 md:pointer-events-none" : "md:translate-x-0 md:ml-0"
         }`}
       >
@@ -38,7 +38,13 @@ export function Sidebar({ conversations, activeId, open, collapsed, onSelect, on
             New chat
           </button>
           <button
-            onClick={onCollapse}
+            onClick={() => {
+              if (window.innerWidth >= 768) {
+                onCollapse();
+              } else {
+                onClose();
+              }
+            }}
             aria-label="Hide sidebar"
             title="Hide sidebar"
             className="grid size-9 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10"
